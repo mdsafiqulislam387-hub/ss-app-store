@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SS App Store — Official Android Apps &amp; Games</title>
+<meta name="description" content="SS App Store — সরাসরি ও বিনামূল্যে অফিসিয়াল Android অ্যাপ ও গেম ডাউনলোড করুন।">
+<meta name="theme-color" content="#071b16">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<!-- Open Graph (Messenger / Facebook / WhatsApp Preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SS App Store">
+<meta property="og:title" content="SS App Store — Official Android Apps &amp; Games">
+<meta property="og:description" content="সরাসরি ও বিনামূল্যে অফিসিয়াল Android অ্যাপ ও গেম ডাউনলোড করুন। কোনো অ্যাকাউন্ট লাগবে না।">
+<meta property="og:url" content="https://mdsafiqulislam387-hub.github.io/ss-app-store/">
+<meta property="og:image" content="https://mdsafiqulislam387-hub.github.io/ss-app-store/icon.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SS App Store — Official Android Apps &amp; Games">
+<meta name="twitter:description" content="সরাসরি ও বিনামূল্যে অফিসিয়াল Android অ্যাপ ও গেম ডাউনলোড করুন।">
+<meta name="twitter:image" content="https://mdsafiqulislam387-hub.github.io/ss-app-store/icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Firebase Compat SDK (v10.13.0) -->
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS — Dark Emerald (Default, matches Download Page)
+   ============================================================ */
+:root{
+  --bg:#06130f;
+  --bg-2:#0b211b;
+  --bg-3:#081524;
+  --surface:rgba(16, 45, 35, 0.88);
+  --surface-solid:#102d23;
+  --surface-2:rgba(255, 255, 255, 0.06);
+  --surface-3:rgba(255, 255, 255, 0.11);
+  --text:#ffffff;
+  --text-muted:#c3d8ce;
+  --text-faint:#87a696;
+  --border:rgba(255, 255, 255, 0.14);
+  --border-strong:rgba(55, 223, 138, 0.38);
+  --primary:#19d875;
+  --primary-lime:#a4e52e;
+  --primary-shadow:#08783d;
+  --primary-ink:#062014;
+  --primary-tint:rgba(22, 184, 102, 0.14);
+  --yellow:#ffd43b;
+  --yellow-soft:#ffe17a;
+  --accent:#ffd43b;
+  --danger:#ff6b72;
+  --danger-tint:rgba(255, 107, 114, 0.14);
+  --shadow-sm:0 4px 14px rgba(0,0,0,.28);
+  --shadow-md:0 14px 36px rgba(0,0,0,.42);
+  --shadow-lg:0 25px 80px rgba(0,0,0,.58);
+  --squircle:26%;
+  --r-sm:12px;
+  --r-md:17px;
+  --r-lg:24px;
+  --r-xl:30px;
+  --r-pill:999px;
+  --font-display:'Outfit','Noto Sans Bengali',system-ui,sans-serif;
+  --font-body:'Inter','Noto Sans Bengali',system-ui,-apple-system,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+  --header-h:64px;
+  --bottomnav-h:66px;
+}
+[data-theme="light"]{
+  --bg:#f2f7f4;
+  --bg-2:#e7f3ec;
+  --bg-3:#e6eef7;
+  --surface:rgba(255, 255, 255, 0.94);
+  --surface-solid:#ffffff;
+  --surface-2:#ebf2ee;
+  --surface-3:#dce8e1;
+  --text:#071b16;
+  --text-muted:#3a5549;
+  --text-faint:#657e72;
+  --border:rgba(7, 27, 22, 0.12);
+  --border-strong:rgba(22, 184, 102, 0.45);
+  --primary:#12b860;
+  --primary-lime:#84d124;
+  --primary-shadow:#08783d;
+  --primary-ink:#041c11;
+  --primary-tint:rgba(22, 184, 102, 0.12);
+  --yellow:#b58100;
+  --yellow-soft:#966b00;
+  --accent:#d99a00;
+  --shadow-sm:0 2px 10px rgba(7,27,22,.06);
+  --shadow-md:0 10px 28px rgba(7,27,22,.10);
+  --shadow-lg:0 22px 60px rgba(7,27,22,.16);
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important;}
+}
+
+*{box-sizing:border-box;}
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;}
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--text);
+  font-family:var(--font-body);
+  -webkit-font-smoothing:antialiased;
+  background:var(--bg);
+  padding-top:var(--header-h);
+  padding-bottom:calc(var(--bottomnav-h) + env(safe-area-inset-bottom));
+  overflow-x:hidden;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-1;
+  background:
+    radial-gradient(circle at 12% 8%, #175f3c 0, transparent 34%),
+    radial-gradient(circle at 90% 85%, #153d70 0, transparent 36%),
+    linear-gradient(145deg, var(--bg), var(--bg-2) 55%, var(--bg-3));
+}
+[data-theme="light"] body::after{
+  background:
+    radial-gradient(circle at 12% 8%, rgba(25,216,117,.16) 0, transparent 34%),
+    radial-gradient(circle at 90% 85%, rgba(21,61,112,.10) 0, transparent 36%),
+    linear-gradient(145deg, var(--bg), var(--bg-2) 55%, var(--bg-3));
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.11;
+  background-image:linear-gradient(120deg, transparent 48%, #fff 49%, transparent 50%);
+  background-size:90px 90px;
+  z-index:0;
+}
+[data-theme="light"] body::before{opacity:.05;}
+
+main, footer{position:relative;z-index:1;}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;letter-spacing:-0.01em;}
+p{margin:0;}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--font-body);cursor:pointer;}
+ul{margin:0;padding:0;list-style:none;}
+img{max-width:100%;display:block;}
+:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px;border-radius:6px;}
+.mono{font-family:var(--font-mono);}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.container{max-width:1180px;margin:0 auto;padding:0 18px;}
+
+/* ============================================================
+   STATUS BANNER (Firebase Setup / Maintenance)
+   ============================================================ */
+.status-banner{
+  position:relative;z-index:65;
+  background:rgba(255, 212, 59, 0.14);
+  border-bottom:1px solid rgba(255, 212, 59, 0.35);
+  color:var(--yellow-soft);
+  font-size:12.5px;font-weight:600;
+  text-align:center;padding:9px 14px;line-height:1.5;
+}
+.status-banner[hidden]{display:none;}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+header.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:60;
+  height:var(--header-h);
+  background:rgba(8, 25, 20, 0.88);
+  backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid var(--border);
+}
+[data-theme="light"] header.site-header{background:rgba(255,255,255,0.86);}
+.header-inner{
+  height:100%;display:flex;align-items:center;gap:16px;
+  max-width:1180px;margin:0 auto;padding:0 18px;
+}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,#16c96b,#a4e52e);
+  color:#062014;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(25,216,117,.28);
+}
+.brand-mark svg{width:19px;height:19px;}
+.brand-name{font-family:var(--font-display);font-weight:800;font-size:17px;letter-spacing:-.02em;}
+.brand-name span{color:var(--primary);}
+
+nav.primary-nav{display:flex;align-items:center;gap:4px;}
+nav.primary-nav a{
+  font-size:14px;font-weight:600;color:var(--text-muted);
+  padding:8px 13px;border-radius:var(--r-pill);transition:.15s;
+}
+nav.primary-nav a:hover, nav.primary-nav a.is-active{
+  color:var(--text);background:var(--surface-3);
+}
+
+.header-search{flex:1;max-width:380px;position:relative;margin-left:auto;}
+.header-search input{
+  width:100%;height:40px;border-radius:var(--r-pill);
+  border:1px solid var(--border);background:var(--surface-2);
+  color:var(--text);padding:0 16px 0 40px;font-size:13.5px;font-family:inherit;
+}
+.header-search input::placeholder{color:var(--text-faint);}
+.header-search input:focus{border-color:var(--primary);outline:none;}
+.header-search svg.search-ico{
+  position:absolute;left:13px;top:50%;transform:translateY(-50%);
+  width:16px;height:16px;color:var(--text-faint);pointer-events:none;
+}
+.suggest-panel{
+  position:absolute;top:calc(100% + 8px);left:0;right:0;
+  background:#0e241d;border:1px solid var(--border);
+  border-radius:var(--r-md);box-shadow:var(--shadow-lg);
+  overflow:hidden;max-height:360px;overflow-y:auto;z-index:80;
+}
+[data-theme="light"] .suggest-panel{background:#fff;}
+.suggest-item{display:flex;align-items:center;gap:10px;padding:10px 14px;font-size:13.5px;}
+.suggest-item:hover{background:var(--surface-3);}
+.suggest-item img, .suggest-item .mini-ico{width:34px;height:34px;border-radius:9px;object-fit:cover;flex-shrink:0;}
+.suggest-empty{padding:16px;color:var(--text-faint);font-size:13px;text-align:center;}
+
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--border);background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text);flex-shrink:0;transition:.15s;
+}
+.icon-btn:hover{background:var(--surface-3);border-color:var(--border-strong);}
+.icon-btn:active{transform:scale(.92);}
+.icon-btn svg{width:18px;height:18px;}
+.header-actions{display:flex;align-items:center;gap:8px;}
+.mobile-search-btn{display:none;}
+
+@media (max-width:900px){
+  nav.primary-nav,.header-search{display:none;}
+  .mobile-search-btn{display:flex;margin-left:auto;}
+  .header-actions{margin-left:auto;}
+}
+
+/* ============================================================
+   BOTTOM MOBILE NAV
+   ============================================================ */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;height:var(--bottomnav-h);
+  background:rgba(8, 25, 20, 0.90);backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  display:none;align-items:center;justify-content:space-around;z-index:70;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+[data-theme="light"] .bottom-nav{background:rgba(255,255,255,.94);}
+@media (max-width:900px){.bottom-nav{display:flex;}}
+.bn-item{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--text-faint);font-size:11px;font-weight:600;flex:1;padding:6px 0;
+}
+.bn-item svg{width:21px;height:21px;}
+.bn-item.is-active{color:var(--primary);}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:14px;border:1px solid transparent;font-weight:700;font-size:13.5px;
+  padding:10px 18px;transition:.15s;white-space:nowrap;
+}
+.btn:active{transform:scale(.97);}
+.btn-primary{
+  background:linear-gradient(100deg,#16c96b,#a4e52e);
+  color:#062014;font-weight:800;
+  box-shadow:0 4px 0 #08783d, 0 10px 20px rgba(0,0,0,.25);
+}
+.btn-primary:active{transform:translateY(2px);box-shadow:0 2px 0 #08783d;}
+.btn-ghost{background:var(--surface-2);color:var(--text);border-color:var(--border);}
+.btn-ghost:hover{background:var(--surface-3);border-color:var(--border-strong);}
+.btn-sm{padding:8px 13px;font-size:12.5px;border-radius:11px;}
+.btn-block{width:100%;}
+.btn[disabled]{opacity:.55;pointer-events:none;}
+.btn svg{width:17px;height:17px;flex-shrink:0;}
+
+/* ============================================================
+   FALLBACK APP ICON (initial letter, no external demo images)
+   ============================================================ */
+.ico-fallback{
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#175f3c,#19d875);
+  color:#062014;font-family:var(--font-display);font-weight:900;
+  user-select:none;
+}
+
+/* ============================================================
+   HERO / BANNERS
+   ============================================================ */
+.hero-section{padding:24px 0 8px;}
+.hero-card{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;
+  border:1px solid var(--border);
+  background:linear-gradient(155deg, rgba(22, 92, 62, 0.90), rgba(10, 25, 24, 0.94));
+  color:#fff;padding:30px;min-height:240px;
+  display:flex;flex-direction:column;justify-content:center;
+  box-shadow:var(--shadow-lg);backdrop-filter:blur(12px);
+}
+.hero-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 86% 22%, rgba(25, 216, 117, 0.25), transparent 44%);
+}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  border:1px solid rgba(55,223,138,.45);background:rgba(22,184,102,.15);
+  color:#9fffc8;border-radius:99px;padding:6px 13px;font-size:11.5px;
+  font-weight:700;letter-spacing:.45px;margin-bottom:16px;position:relative;
+}
+.hero-pill .dot,.dl-pill .dot{
+  width:7px;height:7px;border-radius:50%;background:#3df08b;box-shadow:0 0 12px #3df08b;
+}
+.hero-body{display:flex;align-items:center;gap:22px;flex-wrap:wrap;position:relative;}
+.hero-icon{
+  width:92px;height:92px;border-radius:22px;object-fit:cover;flex-shrink:0;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.45));font-size:40px;
+}
+.hero-text{flex:1;min-width:220px;}
+.hero-title{font-size:clamp(24px,4vw,34px);font-weight:900;margin-bottom:6px;line-height:1.2;}
+.hero-desc{font-size:14px;color:#c3d8ce;max-width:520px;line-height:1.6;margin-bottom:14px;}
+.hero-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.hero-meta span{
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  border-radius:11px;padding:6px 11px;font-size:12px;color:#d8e9df;font-weight:600;
+}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
+.hero-dots{position:absolute;top:18px;right:20px;display:flex;gap:6px;z-index:2;}
+.hero-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.32);cursor:pointer;transition:.2s;}
+.hero-dot.is-active{background:#3df08b;width:20px;border-radius:4px;}
+.hero-nav-btn{
+  position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;
+  border-radius:50%;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.18);
+  color:#fff;display:flex;align-items:center;justify-content:center;z-index:2;
+}
+.hero-nav-prev{left:12px;}.hero-nav-next{right:12px;}
+@media (max-width:640px){.hero-nav-btn{display:none;}.hero-card{padding:22px;}}
+
+/* ============================================================
+   SECTIONS / CARDS
+   ============================================================ */
+.section{padding:30px 0 4px;}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;gap:12px;}
+.section-head h2{font-size:19px;font-weight:800;}
+.section-head .see-all{font-size:13px;font-weight:700;color:var(--primary);flex-shrink:0;}
+
+.row-scroll{
+  display:flex;gap:14px;overflow-x:auto;padding-bottom:8px;
+  scroll-snap-type:x proximity;-ms-overflow-style:none;scrollbar-width:none;
+}
+.row-scroll::-webkit-scrollbar{display:none;}
+.row-scroll .app-card{scroll-snap-align:start;flex:0 0 176px;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px;}
+
+.app-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow-sm);backdrop-filter:blur(10px);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+}
+.app-card:hover{
+  transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--border-strong);
+}
+.app-card-icon{
+  width:100%;aspect-ratio:1;border-radius:var(--squircle);object-fit:cover;
+  background:var(--surface-2);box-shadow:0 8px 18px rgba(0,0,0,.3);font-size:48px;
+}
+.app-card-name{
+  font-weight:800;font-size:14px;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.app-card-cat{
+  font-size:11px;color:var(--text-faint);font-weight:700;
+  text-transform:uppercase;letter-spacing:.04em;margin-top:2px;
+}
+.app-card-meta{
+  display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--text-muted);flex-wrap:wrap;
+}
+.app-card-meta span{
+  background:var(--surface-2);border:1px solid var(--border);
+  border-radius:8px;padding:3px 7px;
+}
+.app-card-actions{display:flex;gap:7px;margin-top:auto;}
+.app-card-actions .btn{flex:1;padding:8px 8px;font-size:12px;}
+
+/* skeleton */
+.skeleton{
+  background:linear-gradient(90deg,var(--surface-2) 25%,var(--surface-3) 37%,var(--surface-2) 63%);
+  background-size:400% 100%;animation:shimmer 1.4s ease infinite;border-radius:var(--r-lg);
+}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:0 0}}
+.skel-card{height:255px;}
+
+/* ============================================================
+   CHIPS / FILTERS
+   ============================================================ */
+.chip-row{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;}
+.chip-row::-webkit-scrollbar{display:none;}
+.chip{
+  flex-shrink:0;padding:8px 15px;border-radius:var(--r-pill);
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:13px;font-weight:600;color:var(--text-muted);transition:.15s;
+}
+.chip.is-active{
+  background:linear-gradient(100deg,#16c96b,#a4e52e);
+  color:#062014;border-color:transparent;font-weight:800;
+}
+.filter-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;}
+.select{
+  background:var(--surface-solid);border:1px solid var(--border);border-radius:var(--r-sm);
+  padding:8px 12px;font-size:13px;font-weight:600;color:var(--text);font-family:inherit;
+}
+.result-count{font-size:12.5px;color:var(--text-faint);margin-left:auto;}
+
+/* ============================================================
+   EMPTY / ERROR STATES
+   ============================================================ */
+.state-block{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:56px 22px;color:var(--text-muted);
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r-xl);margin:24px auto;max-width:540px;
+  box-shadow:var(--shadow-md);backdrop-filter:blur(12px);
+}
+.state-block svg{width:50px;height:50px;color:var(--primary);margin-bottom:14px;opacity:.85;}
+.state-block h3{font-size:18px;margin-bottom:8px;color:var(--text);}
+.state-block p{font-size:13.5px;max-width:380px;line-height:1.65;}
+.state-block .btn{margin-top:18px;}
+
+/* ============================================================
+   APP / GAME DOWNLOAD PAGE  (dulavai-jaba style!)
+   ============================================================ */
+.dl-page-wrap{
+  max-width:560px;
+  margin:18px auto 0;
+  position:relative;
+}
+.dl-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;
+}
+.dl-card-main{
+  border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(160deg, rgba(16, 45, 35, 0.93), rgba(10, 25, 24, 0.95));
+  border-radius:30px;
+  padding:26px 24px 24px;
+  text-align:center;
+  box-shadow:0 25px 80px rgba(0,0,0,.6);
+  backdrop-filter:blur(12px);
+  color:#fff;
+}
+[data-theme="light"] .dl-card-main{
+  border-color:rgba(7,27,22,.12);
+  background:linear-gradient(160deg,#102d23ed,#0a1918f2);
+}
+.dl-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(55,223,138,.42);
+  background:rgba(22,184,102,.12);
+  color:#9fffc8;
+  border-radius:99px;
+  padding:7px 14px;
+  font-size:12px;font-weight:700;letter-spacing:.45px;
+  text-transform:uppercase;
+}
+.dl-logo{
+  width:min(100%, 240px);
+  aspect-ratio:1;
+  object-fit:contain;
+  border-radius:36px;
+  display:flex;align-items:center;justify-content:center;
+  margin:18px auto 12px;
+  filter:drop-shadow(0 16px 22px rgba(0,0,0,.55));
+  font-size:88px;
+}
+img.dl-logo{object-fit:cover;background:rgba(255,255,255,.04);}
+.dl-title{
+  font-size:clamp(26px, 7vw, 38px);
+  line-height:1.25;
+  margin:0 0 6px;
+  font-weight:900;
+  color:#fff;
+}
+.dl-dev{
+  font-size:13px;font-weight:700;color:#6ef2a8;margin-bottom:10px;display:inline-block;
+}
+.dl-sub{
+  color:#c3d8ce;font-size:14px;line-height:1.7;margin:0 auto 18px;max-width:400px;
+}
+.dl-meta{
+  display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:0 0 22px;
+}
+.dl-meta span{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:8px 12px;color:#d8e9df;font-size:12px;font-weight:600;
+}
+.dl-cta{
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  width:100%;padding:17px 18px;border:0;border-radius:16px;
+  background:linear-gradient(100deg,#16c96b,#a4e52e);
+  color:#062014;font-size:18px;font-weight:900;text-decoration:none;
+  box-shadow:0 9px 0 #08783d, 0 16px 28px rgba(0,0,0,.35);
+  transition:.15s;
+}
+.dl-cta:hover{filter:brightness(1.05);}
+.dl-cta:active{transform:translateY(5px);box-shadow:0 4px 0 #08783d, 0 9px 18px rgba(0,0,0,.35);}
+.dl-cta svg{width:23px;height:23px;flex-shrink:0;}
+.dl-cta.is-disabled{
+  background:rgba(255,255,255,.10);color:#9db6a8;
+  box-shadow:none;pointer-events:none;font-size:15px;
+}
+.dl-note{
+  font-size:12px;color:#9db6a8;line-height:1.7;margin:20px 4px 0;
+}
+.dl-steps{
+  margin-top:18px;padding:16px 18px;border-radius:17px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);text-align:left;
+}
+.dl-steps strong{display:block;text-align:center;color:#ffe17a;margin-bottom:9px;font-size:13.5px;}
+.dl-steps p{margin:6px 0;color:#c5d8ce;font-size:12.5px;line-height:1.65;}
+.dl-footer-note{color:#7f9b8c;text-align:center;font-size:11.5px;margin-top:16px;}
+
+/* Additional detail cards stacked cleanly below the main download card */
+.dl-extra-card{
+  margin-top:16px;
+  border:1px solid rgba(255,255,255,.14);
+  background:linear-gradient(160deg, rgba(16, 45, 35, 0.88), rgba(10, 25, 24, 0.90));
+  border-radius:24px;
+  padding:20px;
+  color:#fff;
+  box-shadow:var(--shadow-md);
+  backdrop-filter:blur(10px);
+}
+[data-theme="light"] .dl-extra-card{
+  background:linear-gradient(160deg,#102d23ed,#0a1918f2);
+}
+.dl-extra-card h3{
+  font-size:16px;margin-bottom:13px;color:#ffe17a;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.gallery-head-hint{
+  font-size:11px;font-weight:600;color:#87a696;letter-spacing:.02em;
+}
+.gallery-wrap{position:relative;}
+.gallery-scroll{
+  display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;
+  padding:4px 2px 12px;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pan-x pan-y;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(25,216,117,.55) rgba(255,255,255,.06);
+}
+.gallery-scroll::-webkit-scrollbar{height:6px;}
+.gallery-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.07);border-radius:99px;}
+.gallery-scroll::-webkit-scrollbar-thumb{background:rgba(25,216,117,.55);border-radius:99px;}
+.gallery-scroll img{
+  height:320px;width:auto;min-width:165px;max-width:78vw;
+  object-fit:cover;border-radius:16px;flex-shrink:0;
+  cursor:zoom-in;border:1px solid rgba(255,255,255,.16);
+  background:rgba(255,255,255,.05);
+  box-shadow:0 10px 24px rgba(0,0,0,.38);
+  scroll-snap-align:start;
+  transition:transform .16s ease, border-color .16s ease;
+}
+.gallery-scroll img:hover{transform:scale(1.02);border-color:rgba(55,223,138,.55);}
+.gallery-arrow{
+  position:absolute;top:50%;transform:translateY(-55%);
+  width:36px;height:36px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(6,19,15,.82);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;line-height:1;z-index:3;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+}
+.gallery-arrow:hover{background:#19d875;color:#062014;border-color:transparent;}
+.gallery-arrow.prev{left:6px;}
+.gallery-arrow.next{right:6px;}
+.gallery-dots{
+  display:flex;justify-content:center;gap:6px;margin-top:8px;
+}
+.gallery-dot{
+  width:7px;height:7px;border-radius:50%;border:0;padding:0;
+  background:rgba(255,255,255,.26);transition:.2s;
+}
+.gallery-dot.is-active{width:20px;border-radius:99px;background:#19d875;}
+@media (max-width:480px){
+  .dl-card-main{padding:22px 16px 20px;border-radius:24px;}
+  .dl-logo{width:min(100%, 200px);}
+  .gallery-scroll img{height:270px;min-width:148px;}
+}
+
+.desc-text{font-size:13.5px;line-height:1.75;color:#c3d8ce;white-space:pre-line;}
+.desc-toggle{margin-top:8px;background:none;border:none;padding:0;color:#6ef2a8;font-weight:700;font-size:13px;}
+.feature-list li{
+  display:flex;gap:10px;font-size:13.5px;color:#c3d8ce;padding:6px 0;align-items:flex-start;
+}
+.feature-list svg{width:16px;height:16px;color:#3df08b;flex-shrink:0;margin-top:3px;}
+.whats-new-box{
+  background:rgba(22,184,102,.10);border:1px solid rgba(55,223,138,.25);
+  border-radius:14px;padding:14px 16px;font-size:13.5px;line-height:1.7;color:#e6f6ec;white-space:pre-line;
+}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;}
+.tech-item{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:13px;padding:11px 13px;
+}
+.tech-item span{font-size:11px;color:#87a696;text-transform:uppercase;letter-spacing:.03em;display:block;}
+.tech-item b{display:block;font-size:13px;margin-top:3px;font-family:var(--font-mono);color:#eef8f2;word-break:break-word;}
+.perm-list li{font-size:13px;color:#c3d8ce;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.12);}
+.perm-list li:last-child{border:none;}
+.link-list a{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;font-size:13.5px;font-weight:600;color:#e6f6ec;
+  border-bottom:1px solid rgba(255,255,255,.10);
+}
+.link-list a:last-child{border:none;}
+.link-list a:hover{color:#6ef2a8;}
+.version-item{
+  border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);
+  border-radius:14px;padding:13px 15px;margin-bottom:10px;
+}
+.version-item.is-latest{border-color:rgba(55,223,138,.45);background:rgba(22,184,102,.10);}
+.version-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;}
+.version-head b{font-family:var(--font-mono);font-size:14px;color:#fff;}
+.version-tag{
+  font-size:10.5px;font-weight:800;background:#19d875;color:#062014;
+  padding:3px 9px;border-radius:99px;text-transform:uppercase;
+}
+.version-meta{font-size:12px;color:#9db6a8;margin-top:4px;font-family:var(--font-mono);}
+.version-notes{font-size:13px;color:#c3d8ce;margin-top:7px;line-height:1.55;white-space:pre-line;}
+
+.review-item{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.10);}
+.review-item:last-child{border:none;}
+.review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.review-name{font-weight:700;font-size:13.5px;color:#fff;}
+.review-date{font-size:11.5px;color:#87a696;}
+.review-stars{color:#ffd43b;font-size:13px;margin-bottom:5px;}
+.review-text{font-size:13.5px;color:#c3d8ce;line-height:1.55;}
+
+.related-wrap{max-width:1180px;margin:28px auto 0;}
+
+/* ============================================================
+   LIGHTBOX & TOAST
+   ============================================================ */
+.lightbox{
+  position:fixed;inset:0;background:rgba(3,10,8,.94);z-index:200;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.lightbox.is-open{opacity:1;pointer-events:auto;}
+.lightbox img{max-height:84vh;max-width:90vw;border-radius:12px;}
+.lightbox-close,.lightbox-prev,.lightbox-next{
+  position:absolute;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);
+  color:#fff;width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.lightbox-close{top:18px;right:18px;}
+.lightbox-prev{left:14px;top:50%;transform:translateY(-50%);}
+.lightbox-next{right:14px;top:50%;transform:translateY(-50%);}
+.lightbox-counter{
+  position:absolute;bottom:20px;left:50%;transform:translateX(-50%);
+  color:#fff;font-size:12.5px;font-family:var(--font-mono);opacity:.85;
+}
+
+.toast{
+  position:fixed;bottom:84px;left:50%;transform:translateX(-50%);
+  background:#102d23;border:1px solid rgba(55,223,138,.45);
+  color:#eafff3;padding:10px 18px;border-radius:99px;font-size:13px;font-weight:600;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);z-index:250;
+  opacity:0;pointer-events:none;transition:.2s;
+}
+.toast.show{opacity:1;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer.site-footer{
+  border-top:1px solid var(--border);margin-top:54px;padding:32px 0 26px;
+  background:rgba(6, 19, 15, 0.72);backdrop-filter:blur(10px);
+}
+[data-theme="light"] footer.site-footer{background:rgba(255,255,255,.78);}
+.footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+.footer-brand p{font-size:12.5px;color:var(--text-faint);margin-top:8px;max-width:300px;line-height:1.6;}
+.footer-cols{display:flex;gap:42px;flex-wrap:wrap;}
+.footer-col h5{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-faint);margin:0 0 10px;}
+.footer-col a{display:block;font-size:13px;color:var(--text-muted);padding:4px 0;}
+.footer-col a:hover{color:var(--primary);}
+.footer-bottom{margin-top:26px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-faint);text-align:center;}
+
+#app-root{animation:fadeIn .22s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body data-theme="dark">
+
+<div id="status-banner" class="status-banner" hidden></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#/" class="brand" aria-label="Home">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-5-5m5 5 5-5"/><path d="M5 20h14"/></svg>
+      </span>
+      <span class="brand-name" id="header-store-name">SS <span>App Store</span></span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#/" data-route="home">Home</a>
+      <a href="#/apps" data-route="apps">Apps</a>
+      <a href="#/games" data-route="games">Games</a>
+      <a href="#/categories" data-route="categories">Categories</a>
+    </nav>
+
+    <div class="header-search" role="search">
+      <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <label for="header-search-input" class="visually-hidden">Search apps and games</label>
+      <input id="header-search-input" type="search" placeholder="Search apps, games, developers…" autocomplete="off">
+      <div id="header-suggest" class="suggest-panel" hidden></div>
+    </div>
+
+    <div class="header-actions">
+      <button class="icon-btn mobile-search-btn" id="mobile-search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      </button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme">
+        <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app-root" class="container" style="min-height:62vh;"></main>
+
+<nav class="bottom-nav" aria-label="Mobile">
+  <a class="bn-item" href="#/" data-route="home">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+    Home
+  </a>
+  <a class="bn-item" href="#/apps" data-route="apps">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+    Apps
+  </a>
+  <a class="bn-item" href="#/games" data-route="games">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4"/><circle cx="16" cy="10.5" r="1"/><circle cx="18" cy="13.5" r="1"/></svg>
+    Games
+  </a>
+  <a class="bn-item" href="#/categories" data-route="categories">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+    Categories
+  </a>
+  <a class="bn-item" href="#/search" data-route="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    Search
+  </a>
+</nav>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+  <button class="lightbox-close" id="lightbox-close" aria-label="Close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <img id="lightbox-img" src="" alt="">
+  <button class="lightbox-next" id="lightbox-next" aria-label="Next">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0-5-5m5 5 5-5"/><path d="M5 20h14"/></svg></span>
+        <span class="brand-name" id="footer-store-name">SS <span>App Store</span></span>
+      </div>
+      <p id="footer-store-desc">Official Android apps &amp; games hosted via GitHub Releases. Direct &amp; free downloads.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Browse</h5>
+        <a href="#/">Home</a>
+        <a href="#/apps">Apps</a>
+        <a href="#/games">Games</a>
+        <a href="#/categories">Categories</a>
+      </div>
+      <div class="footer-col" id="footer-info-col" hidden>
+        <h5>Links</h5>
+        <div id="footer-dynamic-links"></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom" id="footer-copy">© 2026 SS App Store · Made for Android</div>
+</footer>
+
+<script>
+/* ============================================================================
+   🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥
+   1. FIREBASE CONFIGURATION — এখানে আপনার Firebase Config বসান
+   ----------------------------------------------------------------------------
+   Firebase Console → Project Settings → General → Your apps → Web App (</>)
+   থেকে পাওয়া আপনার নিজের firebaseConfig অবজেক্টটি নিচে বসান।
+   (Public Read-Only Storefront Configuration)
+
+   ব্যবহৃত Firestore Collections:
+     apps        → apps/{appId}        (published == true হলেই ইউজার পেজে দেখাবে)
+     categories  → categories/{catId}  (name, kind: "app"|"game", enabled)
+     reviews     → reviews/{reviewId}  (appId, reviewer, rating, text, date, status)
+     banners     → banners/{bannerId}  (optional)
+     settings    → settings/store      (storeName, storeDescription, links, etc.)
+   ============================================================================ */
+const firebaseConfig = {
+  apiKey: "AIzaSyAmvj7QEsM9cKDaPlwuXDFO1Fx2y0eM3eE",
+  authDomain: "ss-app-store-2486.firebaseapp.com",
+  projectId: "ss-app-store-2486",
+  storageBucket: "ss-app-store-2486.firebasestorage.app",
+  messagingSenderId: "398733345804",
+  appId: "1:398733345804:web:d8daf173fd1bdce04b9a29",
+  measurementId: "G-SDC11R29RW"
+};
+/* 🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥🔥 */
+
+function isFirebaseConfigured(cfg){
+  return Boolean(
+    cfg &&
+    cfg.apiKey && !/^YOUR_/.test(cfg.apiKey) &&
+    cfg.projectId && !/^YOUR_/.test(cfg.projectId)
+  );
+}
+
+let db = null;
+const FIREBASE_READY = (() => {
+  if (!isFirebaseConfigured(firebaseConfig)) return false;
+  try {
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    return true;
+  } catch (err) {
+    console.error("Firebase init failed:", err);
+    return false;
+  }
+})();
+
+/* ============================================================================
+   2. STATE & HELPERS (NO DEMO DATA)
+   ============================================================================ */
+const $ = (sel, ctx=document) => ctx.querySelector(sel);
+const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+const root = $("#app-root");
+
+let ALL_APPS = [];
+let ALL_CATEGORIES = [];
+let STORE_SETTINGS = {};
+let DATA_LOADED = false;
+let heroTimer = null;
+let heroIndex = 0;
+
+function escapeHtml(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function safeUrl(url){
+  const u = String(url || "").trim();
+  if (!u) return "";
+  if (/^https?:\/\//i.test(u) || /^data:image\//i.test(u) || /^mailto:/i.test(u)) return u;
+  return "";
+}
+function toList(val){
+  if (Array.isArray(val)) {
+    return val.map(v => {
+      if (v && typeof v === "object") return String(v.url || v.src || "").trim();
+      return String(v || "").trim();
+    }).filter(Boolean);
+  }
+  if (typeof val === "string") return val.split(/\r?\n/).map(v => v.trim()).filter(Boolean);
+  return [];
+}
+function getIcon(a){
+  return safeUrl(a.iconUrl || a.icon || "");
+}
+function getApkUrl(a){
+  return safeUrl(a.apkUrl || a.downloadUrl || "");
+}
+function normalizeApp(id, raw){
+  const data = raw || {};
+  const type = data.type === "game" ? "game" : "app";
+  return {
+    ...data,
+    id,
+    type,
+    name: data.name || "Untitled",
+    developer: data.developer || "",
+    category: data.category || (type === "game" ? "Game" : "App"),
+    shortDescription: data.shortDescription || "",
+    description: data.description || "",
+    whatsNew: data.whatsNew || "",
+    version: data.version || "1.0",
+    versionCode: data.versionCode ?? "",
+    size: data.size || "",
+    minAndroid: data.minAndroid || "",
+    packageName: data.packageName || "",
+    priceLabel: data.priceLabel || "Free",
+    releaseDate: data.releaseDate || "",
+    updatedDate: data.updatedDate || "",
+    apkUrl: getApkUrl(data),
+    sha256: data.sha256 || "",
+    iconUrl: getIcon(data),
+    bannerUrl: safeUrl(data.bannerUrl || ""),
+    screenshots: toList(data.screenshots).map(safeUrl).filter(Boolean),
+    features: toList(data.features),
+    permissions: toList(data.permissions),
+    versions: Array.isArray(data.versions) ? data.versions : [],
+    privacyUrl: safeUrl(data.privacyUrl || ""),
+    websiteUrl: safeUrl(data.websiteUrl || ""),
+    supportUrl: String(data.supportUrl || data.supportEmail || "").trim(),
+    featured: Boolean(data.featured),
+    trending: Boolean(data.trending),
+    popular: Boolean(data.popular),
+    editorsChoice: Boolean(data.editorsChoice || data.editorChoice),
+    recentlyAdded: Boolean(data.recentlyAdded),
+    rating: Number(data.rating) || 0,
+    reviewCount: Number(data.reviewCount) || 0,
+    downloadCount: Number(data.downloadCount) || 0,
+    published: data.published === true || data.status === "Published",
+  };
+}
+function fmtCount(n){
+  n = Number(n) || 0;
+  if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + "M+";
+  if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + "K+";
+  return String(n);
+}
+function starsStr(r){
+  const full = Math.max(0, Math.min(5, Math.round(Number(r) || 0)));
+  return "★".repeat(full) + "☆".repeat(5 - full);
+}
+function showToast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function iconMarkup(a, cls){
+  const src = getIcon(a);
+  const letter = escapeHtml((a.name || "A").trim().charAt(0).toUpperCase());
+  if (src) {
+    return `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(a.name)} logo" loading="lazy">`;
+  }
+  return `<div class="${cls} ico-fallback" aria-hidden="true">${letter}</div>`;
+}
+function dlIconSvg(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>`;
+}
+function emptyIconSvg(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>`;
+}
+
+/* ============================================================================
+   3. FIRESTORE DATA LAYER
+   ============================================================================ */
+async function loadStoreData(){
+  if (DATA_LOADED) return;
+  if (!FIREBASE_READY || !db) { DATA_LOADED = true; return; }
+
+  try {
+    const [appsSnap, catSnap, setSnap] = await Promise.all([
+      db.collection("apps").where("published", "==", true).get(),
+      db.collection("categories").get().catch(() => null),
+      db.collection("settings").doc("store").get().catch(() => null),
+    ]);
+
+    ALL_APPS = appsSnap.docs.map(d => normalizeApp(d.id, d.data()));
+    ALL_CATEGORIES = catSnap ? catSnap.docs.map(d => ({ id: d.id, ...d.data() })).filter(c => c.enabled !== false) : [];
+    STORE_SETTINGS = (setSnap && setSnap.exists) ? setSnap.data() : {};
+    applyStoreBranding();
+    DATA_LOADED = true;
+  } catch (err) {
+    console.error("Firestore load error:", err);
+    DATA_LOADED = true;
+    showBanner("ডাটা লোড করতে সমস্যা হয়েছে। Firebase Security Rules ও ইন্টারনেট সংযোগ চেক করুন।");
+  }
+}
+
+async function fetchAppById(id){
+  if (!FIREBASE_READY || !db) return null;
+  const cached = ALL_APPS.find(a => a.id === id);
+  if (cached) return cached;
+  try {
+    const snap = await db.collection("apps").doc(id).get();
+    if (!snap.exists) return null;
+    const app = normalizeApp(snap.id, snap.data());
+    if (!app.published) return null;
+    return app;
+  } catch (err) {
+    console.error("fetchAppById error:", err);
+    return null;
+  }
+}
+
+async function fetchReviewsForApp(appId){
+  if (!FIREBASE_READY || !db) return [];
+  try {
+    const snap = await db.collection("reviews").where("appId", "==", appId).get();
+    return snap.docs
+      .map(d => ({ id: d.id, ...d.data() }))
+      .filter(r => r.status !== "hidden")
+      .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  } catch (err) {
+    console.warn("Reviews fetch skipped:", err);
+    return [];
+  }
+}
+
+async function incrementDownloadCount(app){
+  if (!FIREBASE_READY || !db || !app?.id) return;
+  try {
+    await db.collection("apps").doc(app.id).update({
+      downloadCount: firebase.firestore.FieldValue.increment(1)
+    });
+    app.downloadCount = (Number(app.downloadCount) || 0) + 1;
+    const dcEl = document.getElementById("stat-dl-count");
+    if (dcEl) dcEl.textContent = fmtCount(app.downloadCount);
+  } catch (err) {
+    console.warn("Download counter update skipped (check Firestore rules):", err);
+  }
+}
+
+function showBanner(text){
+  const el = $("#status-banner");
+  if (!text) { el.hidden = true; return; }
+  el.textContent = text;
+  el.hidden = false;
+}
+
+function applyStoreBranding(){
+  const name = (STORE_SETTINGS.storeName || "").trim();
+  const desc = (STORE_SETTINGS.storeDescription || "").trim();
+  if (name) {
+    document.title = `${name} — Android Apps & Games`;
+    $("#header-store-name").textContent = name;
+    $("#footer-store-name").textContent = name;
+    $("#footer-copy").textContent = `© ${new Date().getFullYear()} ${name} · Made for Android`;
+  }
+  if (desc) $("#footer-store-desc").textContent = desc;
+
+  const links = [];
+  if (safeUrl(STORE_SETTINGS.privacyUrl)) links.push(`<a href="${escapeHtml(STORE_SETTINGS.privacyUrl)}" target="_blank" rel="noopener">Privacy Policy</a>`);
+  if (safeUrl(STORE_SETTINGS.termsUrl)) links.push(`<a href="${escapeHtml(STORE_SETTINGS.termsUrl)}" target="_blank" rel="noopener">Terms of Use</a>`);
+  if (STORE_SETTINGS.supportUrl || STORE_SETTINGS.contactEmail) {
+    const raw = STORE_SETTINGS.supportUrl || `mailto:${STORE_SETTINGS.contactEmail}`;
+    const href = safeUrl(raw) || `mailto:${STORE_SETTINGS.contactEmail}`;
+    links.push(`<a href="${escapeHtml(href)}" target="_blank" rel="noopener">Support</a>`);
+  }
+  if (links.length) {
+    $("#footer-dynamic-links").innerHTML = links.join("");
+    $("#footer-info-col").hidden = false;
+  }
+
+  if (STORE_SETTINGS.maintenanceMode) {
+    showBanner("এই স্টোরটি বর্তমানে রক্ষণাবেক্ষণে (Maintenance Mode) আছে।");
+  }
+}
+
+/* ============================================================================
+   4. CARD & STATE COMPONENTS
+   ============================================================================ */
+function appCard(a){
+  const hasUrl = Boolean(a.apkUrl);
+  return `
+  <div class="app-card" data-id="${escapeHtml(a.id)}">
+    <a href="#/app/${encodeURIComponent(a.id)}" aria-label="${escapeHtml(a.name)}">
+      ${iconMarkup(a, "app-card-icon")}
+    </a>
+    <div>
+      <a href="#/app/${encodeURIComponent(a.id)}"><div class="app-card-name">${escapeHtml(a.name)}</div></a>
+      <div class="app-card-cat">${escapeHtml(a.category)}</div>
+    </div>
+    <div class="app-card-meta">
+      ${a.version ? `<span>v${escapeHtml(a.version)}</span>` : ""}
+      ${a.size ? `<span>${escapeHtml(a.size)}</span>` : ""}
+      ${a.downloadCount > 0 ? `<span>⬇ ${fmtCount(a.downloadCount)}</span>` : ""}
+    </div>
+    <div class="app-card-actions">
+      <a class="btn btn-ghost btn-sm" href="#/app/${encodeURIComponent(a.id)}">Details</a>
+      ${hasUrl
+        ? `<a class="btn btn-primary btn-sm js-dl" data-id="${escapeHtml(a.id)}" href="${escapeHtml(a.apkUrl)}" target="_blank" rel="noopener">APK</a>`
+        : `<a class="btn btn-ghost btn-sm" href="#/app/${encodeURIComponent(a.id)}">View</a>`}
+    </div>
+  </div>`;
+}
+function skeletonCards(n){
+  return Array(n).fill('<div class="app-card skel-card skeleton" aria-hidden="true"></div>').join("");
+}
+function setupRequiredState(){
+  return `
+  <div class="state-block">
+    ${emptyIconSvg()}
+    <h3>Firebase সংযুক্ত করা হয়নি</h3>
+    <p>এই অ্যাপ স্টোরটি বর্তমানে কনফিগার করা হচ্ছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।</p>
+  </div>`;
+}
+function emptyCatalogState(msg){
+  return `
+  <div class="state-block">
+    ${emptyIconSvg()}
+    <h3>এখনো কোনো অ্যাপ বা গেম নেই</h3>
+    <p>${escapeHtml(msg || "Admin প্যানেল থেকে নতুন অ্যাপ বা গেম পাবলিশ করলে সেগুলো এখানে দেখাবে।")}</p>
+  </div>`;
+}
+
+/* ============================================================================
+   5. ROUTER
+   ============================================================================ */
+function setActiveNav(name){
+  $$("[data-route]").forEach(el => el.classList.toggle("is-active", el.dataset.route === name));
+}
+
+async function router(){
+  clearInterval(heroTimer);
+  const hash = location.hash.replace(/^#/, "") || "/";
+  const [pathPart, queryPart] = hash.split("?");
+  const parts = pathPart.split("/").filter(Boolean);
+  const params = new URLSearchParams(queryPart || "");
+  window.scrollTo({ top: 0, behavior: "auto" });
+
+  await loadStoreData();
+
+  if (parts.length === 0) { setActiveNav("home"); return renderHome(); }
+  if (parts[0] === "apps") { setActiveNav("apps"); return renderListing("app", ""); }
+  if (parts[0] === "games") { setActiveNav("games"); return renderListing("game", ""); }
+  if (parts[0] === "categories") { setActiveNav("categories"); return renderCategories(); }
+  if (parts[0] === "category" && parts[1]) { setActiveNav("categories"); return renderListing(null, decodeURIComponent(parts[1])); }
+  if (parts[0] === "search") { setActiveNav("search"); return renderSearch(params.get("q") || ""); }
+  if (parts[0] === "app" && parts[1]) { setActiveNav(""); return renderDetails(decodeURIComponent(parts[1])); }
+  return renderHome();
+}
+window.addEventListener("hashchange", router);
+
+/* ---------------- HOME ---------------- */
+function renderHome(){
+  if (!FIREBASE_READY) { root.innerHTML = setupRequiredState(); return; }
+  if (!ALL_APPS.length) { root.innerHTML = emptyCatalogState(); return; }
+
+  const featured = ALL_APPS.filter(a => a.featured).slice(0, 6);
+  const heroList = featured.length ? featured : ALL_APPS.slice(0, 5);
+  const appsOnly = ALL_APPS.filter(a => a.type === "app").sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0));
+  const gamesOnly = ALL_APPS.filter(a => a.type === "game").sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0));
+  const trending = ALL_APPS.filter(a => a.trending);
+  const editors = ALL_APPS.filter(a => a.editorsChoice);
+  const recent = [...ALL_APPS].sort((a, b) => String(b.updatedDate || b.releaseDate || "").localeCompare(String(a.updatedDate || a.releaseDate || "")));
+
+  let html = `<section class="hero-section"><div id="hero-slot"></div></section>`;
+  if (gamesOnly.length) {
+    html += `<section class="section"><div class="section-head"><h2>🎮 Games</h2><a class="see-all" href="#/games">See all</a></div><div class="row-scroll">${gamesOnly.slice(0, 10).map(appCard).join("")}</div></section>`;
+  }
+  if (appsOnly.length) {
+    html += `<section class="section"><div class="section-head"><h2>📱 Apps</h2><a class="see-all" href="#/apps">See all</a></div><div class="row-scroll">${appsOnly.slice(0, 10).map(appCard).join("")}</div></section>`;
+  }
+  if (trending.length) {
+    html += `<section class="section"><div class="section-head"><h2>🔥 Trending</h2></div><div class="row-scroll">${trending.slice(0, 10).map(appCard).join("")}</div></section>`;
+  }
+  if (editors.length) {
+    html += `<section class="section"><div class="section-head"><h2>⭐ Editor's Choice</h2></div><div class="row-scroll">${editors.slice(0, 10).map(appCard).join("")}</div></section>`;
+  }
+  html += `<section class="section"><div class="section-head"><h2>🆕 All &amp; Recently Updated</h2></div><div class="grid">${recent.map(appCard).join("")}</div></section>`;
+
+  root.innerHTML = html;
+  renderHero(heroList);
+  bindDownloadTracking();
+}
+
+function renderHero(list){
+  clearInterval(heroTimer);
+  heroIndex = 0;
+  const slot = $("#hero-slot");
+  if (!slot || !list.length) return;
+
+  function paint(){
+    const a = list[heroIndex];
+    const pill = a.type === "game" ? "OFFICIAL GAME RELEASE" : "OFFICIAL APP RELEASE";
+    slot.innerHTML = `
+      <div class="hero-card">
+        ${list.length > 1 ? `<div class="hero-dots">${list.map((_, i) => `<span class="hero-dot ${i === heroIndex ? "is-active" : ""}" data-i="${i}"></span>`).join("")}</div>
+        <button class="hero-nav-btn hero-nav-prev" aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="18" height="18"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="hero-nav-btn hero-nav-next" aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" width="18" height="18"><path d="M9 6l6 6-6 6"/></svg></button>` : ""}
+        <div class="hero-pill"><i class="dot"></i> ${pill}</div>
+        <div class="hero-body">
+          ${iconMarkup(a, "hero-icon")}
+          <div class="hero-text">
+            <div class="hero-title">${escapeHtml(a.name)}</div>
+            ${a.shortDescription ? `<p class="hero-desc">${escapeHtml(a.shortDescription)}</p>` : ""}
+            <div class="hero-meta">
+              <span>${a.type === "game" ? "🎮 Mobile Game" : "📱 Mobile App"}</span>
+              ${a.version ? `<span>🏷️ v${escapeHtml(a.version)}</span>` : ""}
+              ${a.size ? `<span>📦 ${escapeHtml(a.size)}</span>` : ""}
+              <span>🆓 ${escapeHtml(a.priceLabel || "Free")}</span>
+            </div>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#/app/${encodeURIComponent(a.id)}">${dlIconSvg()} Download Page</a>
+              ${a.developer ? `<span class="btn btn-ghost" style="cursor:default;">${escapeHtml(a.developer)}</span>` : ""}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    $(".hero-nav-prev", slot)?.addEventListener("click", () => { heroIndex = (heroIndex - 1 + list.length) % list.length; paint(); });
+    $(".hero-nav-next", slot)?.addEventListener("click", () => { heroIndex = (heroIndex + 1) % list.length; paint(); });
+    $$(".hero-dot", slot).forEach(dot => dot.addEventListener("click", () => { heroIndex = +dot.dataset.i; paint(); }));
+  }
+  paint();
+  if (list.length > 1) heroTimer = setInterval(() => { heroIndex = (heroIndex + 1) % list.length; paint(); }, 6500);
+}
+
+/* ---------------- CATEGORIES ---------------- */
+function renderCategories(){
+  if (!FIREBASE_READY) { root.innerHTML = setupRequiredState(); return; }
+  const appCats = new Set(ALL_CATEGORIES.filter(c => c.kind === "app").map(c => c.name));
+  const gameCats = new Set(ALL_CATEGORIES.filter(c => c.kind === "game").map(c => c.name));
+  ALL_APPS.forEach(a => {
+    if (!a.category) return;
+    if (a.type === "game") gameCats.add(a.category);
+    else appCats.add(a.category);
+  });
+
+  if (!appCats.size && !gameCats.size) {
+    root.innerHTML = emptyCatalogState("এখনো কোনো ক্যাটাগরি বা অ্যাপ যোগ করা হয়নি।");
+    return;
+  }
+
+  const paintCats = (names, kind) => [...names].sort().map(name => {
+    const count = ALL_APPS.filter(a => a.category === name && (kind ? a.type === kind : true)).length;
+    return `
+      <a href="#/category/${encodeURIComponent(name)}" class="app-card" style="gap:6px;">
+        <div class="app-card-name">${escapeHtml(name)}</div>
+        <div class="app-card-cat">${count} ${kind === "game" ? "game" : "item"}${count !== 1 ? "s" : ""}</div>
+      </a>`;
+  }).join("");
+
+  root.innerHTML = `
+    ${appCats.size ? `<section class="section"><div class="section-head"><h2>📱 App Categories</h2></div><div class="grid">${paintCats(appCats, "app")}</div></section>` : ""}
+    ${gameCats.size ? `<section class="section"><div class="section-head"><h2>🎮 Game Categories</h2></div><div class="grid">${paintCats(gameCats, "game")}</div></section>` : ""}
+  `;
+}
+
+/* ---------------- LISTING ---------------- */
+function renderListing(type, initialCategory){
+  if (!FIREBASE_READY) { root.innerHTML = setupRequiredState(); return; }
+  const title = type === "app" ? "📱 Apps" : type === "game" ? "🎮 Games" : escapeHtml(initialCategory);
+  const baseList = ALL_APPS.filter(a => (type ? a.type === type : true));
+  const cats = [...new Set(baseList.map(a => a.category).filter(Boolean))].sort();
+
+  root.innerHTML = `
+    <section class="section">
+      <div class="section-head"><h2>${title}</h2></div>
+      ${cats.length ? `<div class="chip-row" id="cat-filter">
+        <button class="chip ${!initialCategory ? "is-active" : ""}" data-cat="">All</button>
+        ${cats.map(c => `<button class="chip ${c === initialCategory ? "is-active" : ""}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}
+      </div>` : ""}
+      <div class="filter-bar">
+        <select class="select" id="sort-select">
+          <option value="updated">Recently updated</option>
+          <option value="popular">Most downloaded</option>
+          <option value="name">Name (A–Z)</option>
+        </select>
+        <span class="result-count" id="result-count"></span>
+      </div>
+      <div class="grid" id="listing-grid"></div>
+    </section>
+  `;
+
+  let activeCat = initialCategory || "";
+  function apply(){
+    let filtered = baseList.filter(a => !activeCat || a.category === activeCat);
+    const sort = $("#sort-select").value;
+    if (sort === "popular") filtered.sort((a, b) => (b.downloadCount || 0) - (a.downloadCount || 0));
+    if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name));
+    if (sort === "updated") filtered.sort((a, b) => String(b.updatedDate || b.releaseDate || "").localeCompare(String(a.updatedDate || a.releaseDate || "")));
+    $("#result-count").textContent = `${filtered.length} result${filtered.length !== 1 ? "s" : ""}`;
+    $("#listing-grid").innerHTML = filtered.length ? filtered.map(appCard).join("") : `<div style="grid-column:1/-1;">${emptyCatalogState("এই বিভাগে এখনো কোনো আইটেম নেই।")}</div>`;
+    bindDownloadTracking();
+  }
+  $("#cat-filter")?.addEventListener("click", e => {
+    const btn = e.target.closest(".chip"); if (!btn) return;
+    activeCat = btn.dataset.cat;
+    $$(".chip", $("#cat-filter")).forEach(c => c.classList.toggle("is-active", c === btn));
+    apply();
+  });
+  $("#sort-select").addEventListener("change", apply);
+  apply();
+}
+
+/* ---------------- SEARCH ---------------- */
+function renderSearch(initialQuery){
+  if (!FIREBASE_READY) { root.innerHTML = setupRequiredState(); return; }
+  root.innerHTML = `
+    <section class="section">
+      <div class="section-head"><h2>Search</h2></div>
+      <div class="header-search" style="display:block;max-width:520px;margin:0 0 18px;">
+        <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <input id="page-search-input" type="search" placeholder="Search apps, games, developers…" value="${escapeHtml(initialQuery)}">
+      </div>
+      <span class="result-count" id="search-count" style="display:block;margin:0 0 12px;"></span>
+      <div class="grid" id="search-grid"></div>
+    </section>
+  `;
+  const input = $("#page-search-input");
+  function run(q){
+    q = q.trim().toLowerCase();
+    if (!q) { $("#search-grid").innerHTML = ""; $("#search-count").textContent = ""; return; }
+    const res = ALL_APPS.filter(a =>
+      a.name.toLowerCase().includes(q) ||
+      a.developer.toLowerCase().includes(q) ||
+      a.category.toLowerCase().includes(q) ||
+      String(a.keywords || "").toLowerCase().includes(q)
+    );
+    $("#search-count").textContent = `${res.length} result${res.length !== 1 ? "s" : ""} for "${q}"`;
+    $("#search-grid").innerHTML = res.length ? res.map(appCard).join("") : `<div style="grid-column:1/-1;">${emptyCatalogState("এই নামে কোনো অ্যাপ বা গেম পাওয়া যায়নি।")}</div>`;
+    bindDownloadTracking();
+  }
+  input.addEventListener("input", () => run(input.value));
+  input.focus();
+  if (initialQuery) run(initialQuery);
+}
+
+/* ============================================================================
+   6. APP / GAME DOWNLOAD PAGE (Matched to dulavai-jaba download page style!)
+   ============================================================================ */
+async function renderDetails(id){
+  if (!FIREBASE_READY) { root.innerHTML = setupRequiredState(); return; }
+  root.innerHTML = `<div class="dl-page-wrap">${skeletonCards(1)}</div>`;
+
+  const [a, reviews] = await Promise.all([fetchAppById(id), fetchReviewsForApp(id)]);
+  if (!a) {
+    root.innerHTML = `
+      <div class="state-block">
+        ${emptyIconSvg()}
+        <h3>অ্যাপটি পাওয়া যায়নি</h3>
+        <p>হয়তো অ্যাপটি এখনো পাবলিশ করা হয়নি অথবা লিংকটি সঠিক নয়।</p>
+        <a class="btn btn-primary" href="#/">হোম পেজে ফিরে যান</a>
+      </div>`;
+    return;
+  }
+
+  document.title = `${a.name} — Download`;
+  const pillText = a.type === "game" ? "OFFICIAL GAME DOWNLOAD" : "OFFICIAL APP DOWNLOAD";
+  const typeLabel = a.type === "game" ? "🎮 Mobile Game" : "📱 Mobile App";
+  const apkUrl = a.apkUrl;
+  const apkFilename = `${(a.name || "app").replace(/[^\w\u0980-\u09FF-]+/g, "_")}-v${a.version || "1.0"}.apk`;
+  const storeName = STORE_SETTINGS.storeName || "SS App Store";
+
+  const metaChips = [
+    a.minAndroid ? `<span>📱 Android ${escapeHtml(a.minAndroid)}+</span>` : `<span>📱 Android</span>`,
+    `<span>${typeLabel}</span>`,
+    a.version ? `<span>🏷️ v${escapeHtml(a.version)}</span>` : "",
+    a.size ? `<span>📦 ${escapeHtml(a.size)}</span>` : "",
+    `<span>🆓 ${escapeHtml(a.priceLabel || "Free")}</span>`
+  ].filter(Boolean).join("");
+
+  const techItems = [
+    a.version ? ["Version", `v${a.version}`] : null,
+    a.versionCode ? ["Version Code", String(a.versionCode)] : null,
+    a.size ? ["APK Size", a.size] : null,
+    a.minAndroid ? ["Min Android", `${a.minAndroid}+`] : null,
+    a.category ? ["Category", a.category] : null,
+    a.packageName ? ["Package", a.packageName] : null,
+    a.releaseDate ? ["Released", a.releaseDate] : null,
+    a.updatedDate ? ["Updated", a.updatedDate] : null,
+    ["Downloads", `<span id="stat-dl-count">${fmtCount(a.downloadCount)}</span>`],
+    a.sha256 ? ["SHA-256", a.sha256] : null,
+  ].filter(Boolean);
+
+  const supportHref = a.supportUrl
+    ? (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.supportUrl) ? `mailto:${a.supportUrl}` : safeUrl(a.supportUrl))
+    : "";
+  const linkRows = [
+    a.privacyUrl ? `<a href="${escapeHtml(a.privacyUrl)}" target="_blank" rel="noopener">Privacy Policy <span>↗</span></a>` : "",
+    a.websiteUrl ? `<a href="${escapeHtml(a.websiteUrl)}" target="_blank" rel="noopener">Official Website <span>↗</span></a>` : "",
+    supportHref ? `<a href="${escapeHtml(supportHref)}" target="_blank" rel="noopener">Support (${escapeHtml(a.supportUrl)}) <span>↗</span></a>` : "",
+  ].filter(Boolean).join("");
+
+  const related = ALL_APPS.filter(x => x.id !== a.id && (x.category === a.category || x.type === a.type)).slice(0, 8);
+
+  root.innerHTML = `
+  <div class="dl-page-wrap">
+    <div class="dl-topbar">
+      <a class="btn btn-ghost btn-sm" href="#/">← Back</a>
+      <button class="btn btn-ghost btn-sm" id="share-btn">🔗 Share Link</button>
+    </div>
+
+    <section class="dl-card-main">
+      <div class="dl-pill"><i class="dot"></i> ${pillText}</div>
+      ${iconMarkup(a, "dl-logo")}
+      <h1 class="dl-title">${escapeHtml(a.name)}</h1>
+      ${a.developer ? `<div class="dl-dev">${escapeHtml(a.developer)}</div>` : ""}
+      ${a.shortDescription ? `<p class="dl-sub">${escapeHtml(a.shortDescription)}</p>` : ""}
+
+      <div class="dl-meta">${metaChips}</div>
+
+      ${apkUrl ? `
+        <a class="dl-cta js-dl" data-id="${escapeHtml(a.id)}" href="${escapeHtml(apkUrl)}" download="${escapeHtml(apkFilename)}" rel="noopener">
+          ${dlIconSvg()}
+          Download APK
+        </a>
+      ` : `
+        <div class="dl-cta is-disabled">ডাউনলোড লিংক এখনো যুক্ত করা হয়নি</div>
+      `}
+
+      <p class="dl-note">ডাউনলোড শেষ হলে APK ফাইলটি খুলে Install চাপুন। Android চাইলে “Install unknown apps” অনুমতি দিন।</p>
+
+      <div class="dl-steps">
+        <strong>কীভাবে ইনস্টল করবেন?</strong>
+        <p>১. Download APK বাটনে চাপ দিন।</p>
+        <p>২. ডাউনলোড শেষ হলে ফাইলটি ওপেন করুন।</p>
+        <p>৩. Install চাপ দিয়ে ${a.type === "game" ? "গেমটি" : "অ্যাপটি"} চালু করুন।</p>
+      </div>
+    </section>
+
+    ${a.screenshots.length ? `
+      <section class="dl-extra-card" id="gallery">
+        <h3>
+          <span>🖼️ স্ক্রিনশট (${a.screenshots.length})</span>
+          <span class="gallery-head-hint">${a.screenshots.length > 1 ? "পাশে টেনে দেখুন →" : "ট্যাপ করে বড় দেখুন"}</span>
+        </h3>
+        <div class="gallery-wrap">
+          ${a.screenshots.length > 1 ? `<button type="button" class="gallery-arrow prev" id="gal-prev" aria-label="Previous screenshot">‹</button>` : ""}
+          <div class="gallery-scroll" id="gallery-scroll">
+            ${a.screenshots.map((s, i) => `<img src="${escapeHtml(s)}" alt="${escapeHtml(a.name)} screenshot ${i + 1}" data-i="${i}" loading="lazy">`).join("")}
+          </div>
+          ${a.screenshots.length > 1 ? `<button type="button" class="gallery-arrow next" id="gal-next" aria-label="Next screenshot">›</button>` : ""}
+        </div>
+        ${a.screenshots.length > 1 ? `<div class="gallery-dots" id="gallery-dots">${a.screenshots.map((_, i) => `<button type="button" class="gallery-dot ${i === 0 ? "is-active" : ""}" data-i="${i}" aria-label="Screenshot ${i + 1}"></button>`).join("")}</div>` : ""}
+      </section>
+    ` : ""}
+
+    ${a.description ? `
+      <section class="dl-extra-card">
+        <h3>ℹ️ এই ${a.type === "game" ? "গেম" : "অ্যাপ"} সম্পর্কে</h3>
+        <p class="desc-text" id="desc-text" style="max-height:110px;overflow:hidden;">${escapeHtml(a.description)}</p>
+        ${a.description.length > 180 ? `<button class="desc-toggle" id="desc-toggle">আরও পড়ুন</button>` : ""}
+      </section>
+    ` : ""}
+
+    ${a.features.length ? `
+      <section class="dl-extra-card">
+        <h3>✨ মূল বৈশিষ্ট্য</h3>
+        <ul class="feature-list">
+          ${a.features.map(f => `<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>${escapeHtml(f)}</li>`).join("")}
+        </ul>
+      </section>
+    ` : ""}
+
+    ${a.whatsNew ? `
+      <section class="dl-extra-card">
+        <h3>🚀 নতুন যা আছে (v${escapeHtml(a.version)})</h3>
+        <div class="whats-new-box">${escapeHtml(a.whatsNew)}</div>
+      </section>
+    ` : ""}
+
+    <section class="dl-extra-card">
+      <h3>📋 টেকনিক্যাল তথ্য</h3>
+      <div class="tech-grid">
+        ${techItems.map(([k, v]) => `<div class="tech-item"><span>${escapeHtml(k)}</span><b>${k === "Downloads" ? v : escapeHtml(v)}</b></div>`).join("")}
+      </div>
+    </section>
+
+    ${a.permissions.length ? `
+      <section class="dl-extra-card">
+        <h3>🔒 প্রয়োজনীয় অনুমতি (Permissions)</h3>
+        <ul class="perm-list">${a.permissions.map(p => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+      </section>
+    ` : ""}
+
+    ${a.versions.length ? `
+      <section class="dl-extra-card">
+        <h3>🗂️ ভার্সন হিস্ট্রি</h3>
+        ${a.versions.map((v, i) => {
+          const vUrl = safeUrl(v.apkUrl || "");
+          return `
+            <div class="version-item ${i === 0 ? "is-latest" : ""}">
+              <div class="version-head">
+                <b>v${escapeHtml(v.version || "—")}</b>
+                ${i === 0 ? `<span class="version-tag">Latest</span>` : ""}
+              </div>
+              <div class="version-meta">${[v.size, v.date, v.minAndroid ? `Android ${v.minAndroid}+` : ""].filter(Boolean).map(escapeHtml).join(" · ")}</div>
+              ${v.notes ? `<div class="version-notes">${escapeHtml(v.notes)}</div>` : ""}
+              ${vUrl ? `<a class="btn btn-primary btn-sm" style="margin-top:10px;" href="${escapeHtml(vUrl)}" rel="noopener">${dlIconSvg()} Download v${escapeHtml(v.version || "")}</a>` : ""}
+            </div>`;
+        }).join("")}
+      </section>
+    ` : ""}
+
+    ${linkRows ? `
+      <section class="dl-extra-card">
+        <h3>🔗 লিংক ও সাপোর্ট</h3>
+        <div class="link-list">${linkRows}</div>
+      </section>
+    ` : ""}
+
+    ${reviews.length ? `
+      <section class="dl-extra-card">
+        <h3>⭐ রিভিউ (${reviews.length})</h3>
+        ${reviews.map(r => `
+          <div class="review-item">
+            <div class="review-top">
+              <span class="review-name">${escapeHtml(r.reviewer || r.name || "User")}</span>
+              <span class="review-date">${escapeHtml(r.date || "")}</span>
+            </div>
+            <div class="review-stars">${starsStr(r.rating)}</div>
+            <p class="review-text">${escapeHtml(r.text || "")}</p>
+          </div>
+        `).join("")}
+      </section>
+    ` : ""}
+
+    <div class="dl-footer-note">© ${new Date().getFullYear()} ${escapeHtml(a.name)} · Hosted via ${escapeHtml(storeName)}</div>
+  </div>
+
+  ${related.length ? `
+    <section class="related-wrap">
+      <div class="section-head"><h2>আরও দেখুন</h2></div>
+      <div class="row-scroll">${related.map(appCard).join("")}</div>
+    </section>
+  ` : ""}`;
+
+  // Description expand
+  const descText = $("#desc-text");
+  const descToggle = $("#desc-toggle");
+  if (descText && descToggle) {
+    let expanded = false;
+    descToggle.addEventListener("click", () => {
+      expanded = !expanded;
+      descText.style.maxHeight = expanded ? "none" : "110px";
+      descToggle.textContent = expanded ? "কম দেখান" : "আরও পড়ুন";
+    });
+  }
+
+  // Gallery slider, arrows, dots & Lightbox bindings
+  const galScroll = $("#gallery-scroll");
+  const galImgs = $$("#gallery-scroll img");
+  const galDots = $$("#gallery-dots .gallery-dot");
+  galImgs.forEach(img => {
+    img.addEventListener("click", () => openLightbox(a.screenshots, +img.dataset.i, a.name));
+  });
+  if (galScroll && galImgs.length > 1) {
+    const syncDots = () => {
+      const center = galScroll.scrollLeft + galScroll.clientWidth * 0.35;
+      let best = 0, bestDist = Infinity;
+      galImgs.forEach((img, i) => {
+        const dist = Math.abs(img.offsetLeft - galScroll.scrollLeft);
+        if (dist < bestDist) { bestDist = dist; best = i; }
+      });
+      if (galScroll.scrollLeft + galScroll.clientWidth >= galScroll.scrollWidth - 8) best = galImgs.length - 1;
+      galDots.forEach((d, i) => d.classList.toggle("is-active", i === best));
+    };
+    galScroll.addEventListener("scroll", syncDots, { passive: true });
+    galDots.forEach(dot => {
+      dot.addEventListener("click", () => {
+        const target = galImgs[+dot.dataset.i];
+        if (target) galScroll.scrollTo({ left: target.offsetLeft - 4, behavior: "smooth" });
+      });
+    });
+    $("#gal-prev")?.addEventListener("click", () => galScroll.scrollBy({ left: -220, behavior: "smooth" }));
+    $("#gal-next")?.addEventListener("click", () => galScroll.scrollBy({ left: 220, behavior: "smooth" }));
+    // Mouse drag support for desktop testing
+    let dragging = false, startX = 0, startLeft = 0;
+    galScroll.addEventListener("mousedown", e => { dragging = true; startX = e.pageX; startLeft = galScroll.scrollLeft; });
+    window.addEventListener("mouseup", () => { dragging = false; });
+    galScroll.addEventListener("mousemove", e => {
+      if (!dragging) return;
+      e.preventDefault();
+      galScroll.scrollLeft = startLeft - (e.pageX - startX);
+    });
+  }
+
+  // Share button
+  $("#share-btn")?.addEventListener("click", async () => {
+    const shareUrl = location.href;
+    if (navigator.share) {
+      try { await navigator.share({ title: `${a.name} — Download`, text: a.shortDescription || a.name, url: shareUrl }); return; } catch (_) {}
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("ডাউনলোড পেজের লিংক কপি হয়েছে!");
+    } catch (_) {
+      showToast(shareUrl);
+    }
+  });
+
+  bindDownloadTracking();
+}
+
+function bindDownloadTracking(){
+  $$(".js-dl").forEach(el => {
+    if (el.dataset.bound) return;
+    el.dataset.bound = "1";
+    el.addEventListener("click", () => {
+      const id = el.dataset.id;
+      const app = ALL_APPS.find(x => x.id === id);
+      if (app) incrementDownloadCount(app);
+      showToast("ডাউনলোড শুরু হচ্ছে…");
+    });
+  });
+}
+
+/* ============================================================================
+   7. LIGHTBOX
+   ============================================================================ */
+let lbList = [], lbIndex = 0, lbLabel = "";
+const lightbox = $("#lightbox"), lbImg = $("#lightbox-img"), lbCounter = $("#lightbox-counter");
+function openLightbox(list, index, label){
+  lbList = list; lbIndex = index; lbLabel = label;
+  paintLightbox();
+  lightbox.classList.add("is-open");
+  document.body.style.overflow = "hidden";
+}
+function paintLightbox(){
+  lbImg.src = lbList[lbIndex];
+  lbImg.alt = `${lbLabel} screenshot ${lbIndex + 1}`;
+  lbCounter.textContent = `${lbIndex + 1} / ${lbList.length}`;
+}
+function closeLightbox(){
+  lightbox.classList.remove("is-open");
+  document.body.style.overflow = "";
+}
+$("#lightbox-close").addEventListener("click", closeLightbox);
+$("#lightbox-prev").addEventListener("click", () => { lbIndex = (lbIndex - 1 + lbList.length) % lbList.length; paintLightbox(); });
+$("#lightbox-next").addEventListener("click", () => { lbIndex = (lbIndex + 1) % lbList.length; paintLightbox(); });
+lightbox.addEventListener("click", e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener("keydown", e => {
+  if (!lightbox.classList.contains("is-open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") $("#lightbox-prev").click();
+  if (e.key === "ArrowRight") $("#lightbox-next").click();
+});
+
+/* ============================================================================
+   8. HEADER SEARCH & THEME
+   ============================================================================ */
+const headerInput = $("#header-search-input");
+const suggestPanel = $("#header-suggest");
+let suggestTimer;
+headerInput.addEventListener("input", () => {
+  clearTimeout(suggestTimer);
+  suggestTimer = setTimeout(() => {
+    const q = headerInput.value.trim().toLowerCase();
+    if (!q || !ALL_APPS.length) { suggestPanel.hidden = true; return; }
+    const hits = ALL_APPS.filter(a => a.name.toLowerCase().includes(q) || a.developer.toLowerCase().includes(q)).slice(0, 6);
+    suggestPanel.hidden = false;
+    suggestPanel.innerHTML = hits.length
+      ? hits.map(a => `<a class="suggest-item" href="#/app/${encodeURIComponent(a.id)}">${iconMarkup(a, "mini-ico")}<span>${escapeHtml(a.name)}</span></a>`).join("")
+      : `<div class="suggest-empty">No matches for "${escapeHtml(q)}"</div>`;
+  }, 160);
+});
+headerInput.addEventListener("keydown", e => {
+  if (e.key === "Enter") { location.hash = `#/search?q=${encodeURIComponent(headerInput.value)}`; suggestPanel.hidden = true; }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".header-search")) suggestPanel.hidden = true; });
+$("#mobile-search-btn").addEventListener("click", () => { location.hash = "#/search"; });
+
+const themeToggle = $("#theme-toggle");
+function applyTheme(t){
+  document.body.dataset.theme = t;
+  localStorage.setItem("ss_store_theme", t);
+  $("#theme-icon").innerHTML = t === "dark"
+    ? `<path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/><circle cx="12" cy="12" r="4"/>`
+    : `<path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/>`;
+}
+applyTheme(localStorage.getItem("ss_store_theme") || "dark");
+themeToggle.addEventListener("click", () => applyTheme(document.body.dataset.theme === "dark" ? "light" : "dark"));
+
+/* ============================================================================
+   9. BOOT
+   ============================================================================ */
+router();
+</script>
+</body>
+</html>
